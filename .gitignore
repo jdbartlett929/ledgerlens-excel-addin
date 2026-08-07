@@ -7,5 +7,6 @@ dist/
 .vercel/
 coverage/
 certs/
+*.tsbuildinfo
 
 .vercel
