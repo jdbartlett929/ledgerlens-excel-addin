@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+  <Id>e0eb1a81-43f9-48a2-896f-1597f64f31b4</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Julian Bartlett</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="LedgerLens for Excel" />
+  <Description DefaultValue="Formula, chart, credit-analysis, and data-quality tools for Excel finance workflows." />
+  <IconUrl DefaultValue="https://ledgerlens-excel-addin.vercel.app/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://ledgerlens-excel-addin.vercel.app/icon-80.png" />
+  <SupportUrl DefaultValue="https://ledgerlens-excel-addin.vercel.app/" />
+  <AppDomains>
+    <AppDomain>https://ledgerlens-excel-addin.vercel.app</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Workbook" />
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://ledgerlens-excel-addin.vercel.app/" />
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url" />
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="LedgerLens.Group">
+                <Label resid="Group.Label" />
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16" />
+                  <bt:Image size="32" resid="Icon.32" />
+                  <bt:Image size="80" resid="Icon.80" />
+                </Icon>
+                <Control xsi:type="Button" id="LedgerLens.Open">
+                  <Label resid="Button.Label" />
+                  <Supertip>
+                    <Title resid="Button.Label" />
+                    <Description resid="Button.Description" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16" />
+                    <bt:Image size="32" resid="Icon.32" />
+                    <bt:Image size="80" resid="Icon.80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>LedgerLens.Taskpane</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.16" DefaultValue="https://ledgerlens-excel-addin.vercel.app/icon-16.png" />
+        <bt:Image id="Icon.32" DefaultValue="https://ledgerlens-excel-addin.vercel.app/icon-32.png" />
+        <bt:Image id="Icon.80" DefaultValue="https://ledgerlens-excel-addin.vercel.app/icon-80.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://ledgerlens-excel-addin.vercel.app/" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://ledgerlens-excel-addin.vercel.app/" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Group.Label" DefaultValue="LedgerLens" />
+        <bt:String id="Button.Label" DefaultValue="Open LedgerLens" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Button.Description" DefaultValue="Open finance formulas, charts, credit analysis, and data-quality tools." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

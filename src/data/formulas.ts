@@ -1,0 +1,80 @@
+import type { FormulaTool } from "../types";
+
+export const formulaTools: FormulaTool[] = [
+  {
+    id: "portfolio-total",
+    name: "Portfolio total",
+    category: "Core",
+    description: "Adds every numeric value in the selected range.",
+    formula: (address) => `=SUM(${address})`,
+    format: "$#,##0.00",
+  },
+  {
+    id: "average-balance",
+    name: "Average balance",
+    category: "Core",
+    description: "Calculates the mean balance or transaction value.",
+    formula: (address) => `=AVERAGE(${address})`,
+    format: "$#,##0.00",
+  },
+  {
+    id: "delinquency-rate",
+    name: "Delinquency rate",
+    category: "Credit",
+    description: "Percent of selected days-past-due values above 30.",
+    formula: (address) => `=COUNTIF(${address},">30")/COUNT(${address})`,
+    format: "0.00%",
+  },
+  {
+    id: "negative-rate",
+    name: "Negative-value rate",
+    category: "Risk",
+    description: "Measures how much of the selected range is below zero.",
+    formula: (address) => `=COUNTIF(${address},"<0")/COUNT(${address})`,
+    format: "0.00%",
+  },
+  {
+    id: "volatility",
+    name: "Portfolio volatility",
+    category: "Risk",
+    description: "Applies sample standard deviation to selected returns.",
+    formula: (address) => `=STDEV.S(${address})`,
+    format: "0.00%",
+  },
+  {
+    id: "irr",
+    name: "Internal rate of return",
+    category: "Investment",
+    description: "Returns IRR for a selected sequence of cash flows.",
+    formula: (address) => `=IRR(${address})`,
+    format: "0.00%",
+  },
+  {
+    id: "npv",
+    name: "Net present value (10%)",
+    category: "Investment",
+    description: "Discounts selected future cash flows at ten percent.",
+    formula: (address) => `=NPV(10%,${address})`,
+    format: "$#,##0.00",
+  },
+  {
+    id: "cagr",
+    name: "Compound annual growth",
+    category: "Investment",
+    description: "Calculates CAGR from the first and last selected values.",
+    formula: (address) =>
+      `=(INDEX(${address},ROWS(${address}))/INDEX(${address},1))^(1/(ROWS(${address})-1))-1`,
+    format: "0.00%",
+    requirement: "Select one chronological column with at least two values.",
+  },
+  {
+    id: "weighted-average",
+    name: "Weighted average",
+    category: "Credit",
+    description: "Uses values in column one and weights in column two.",
+    formula: (address) =>
+      `=SUMPRODUCT(INDEX(${address},0,1),INDEX(${address},0,2))/SUM(INDEX(${address},0,2))`,
+    format: "0.00",
+    requirement: "Select exactly two numeric columns: values, then weights.",
+  },
+];
